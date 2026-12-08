@@ -1,19 +1,24 @@
 import { Link } from "react-router-dom";
-import useLocalStorage from "../hooks/useLocalStorage.js";
+import useKoleksi from "../hooks/useKoleksi.js";
 import TombolFavorit from "./TombolFavorit.jsx";
 
 export default function KartuItem({ item }) {
   const { id, judul, kategori, namaLatin, frekuensiSiram, kebutuhanCahaya } = item;
-  const [Favorit, setFavorit] = useLocalStorage(`Favorit-${id}`, false);
+  const { ubahFavorit } = useKoleksi();
+
   return (
     <article className="kartu">
       <h3>
         <Link to={`/koleksi/${id}`}>{judul}</Link>
       </h3>
       <p>
-        {kategori} · {namaLatin} · siram {frekuensiSiram}x seminggu · cahaya{" "} {kebutuhanCahaya}
+        {kategori} · {namaLatin} · siram {frekuensiSiram}x seminggu · cahaya{" "}
+        {kebutuhanCahaya}
       </p>
-      <TombolFavorit nilai={Favorit} onUbah={setFavorit}/>
+      <TombolFavorit
+        nilai={Boolean(item.favorit)}
+        onUbah={(nilai) => ubahFavorit(item, nilai)}
+      />
     </article>
   );
 }

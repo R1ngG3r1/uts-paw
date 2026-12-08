@@ -8,6 +8,7 @@ export default function Detail() {
   const item = items.find((i) => String(i.id) === id);
 
   if (loading) return <p>Memuat data...</p>;
+
   if (!item) {
     return (
       <section>
@@ -17,10 +18,10 @@ export default function Detail() {
     );
   }
 
-  const konfirmasiHapus = () => {
+  const konfirmasiHapus = async () => {
     if (window.confirm(`Hapus "${item.judul}"?`)) {
-      hapus(item.id);
-      navigate("/koleksi");
+      const berhasil = await hapus(item.id);
+      if (berhasil) navigate("/koleksi");
     }
   };
 
